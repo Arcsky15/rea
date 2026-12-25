@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REA Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="samping">
+  <div class="geser" data-tauri-drag-region></div>
+  <svg class="merek" id="merek" role="img" aria-label="REA Studio"></svg>
+  <button class="utama" id="tombol-baru" type="button">Bongkar aplikasi</button>
+  <h2 class="judul-kecil" id="judul-riwayat">Hasil</h2>
+  <nav class="riwayat" id="riwayat" aria-labelledby="judul-riwayat"></nav>
+  <button class="alat" id="alat" type="button" aria-expanded="false" aria-controls="rincian-alat">Memeriksa alat…</button>
+  <div class="rincian-alat" id="rincian-alat" hidden></div>
+</aside>
+<main>
+  <div class="geser" data-tauri-drag-region></div>
+
+  <section class="beranda" id="beranda">
+    <div class="jatuh" id="jatuh">
+      <div class="jatuh-dalam">
+        <h1>Jatuhkan aplikasi di sini</h1>
+        <p>.app, .apk, .ipa, .exe, .asar, atau folder web. Aplikasinya dibaca, tidak dijalankan.</p>
+        <button class="utama" id="pilih" type="button">Pilih berkas</button>
+      </div>
+    </div>
+    <fieldset class="mode">
+      <legend>Seberapa dalam</legend>
+      <label><input type="radio" name="mode" value="cepat"><span><b>Cepat</b>Tampilan, teks, dan struktur. Kode mesin dilewati. Selesai dalam hitungan detik.</span></label>
+      <label><input type="radio" name="mode" value="standar" checked><span><b>Standar</b>Semua kode milik aplikasi ikut dibongkar. Biasanya beberapa menit.</span></label>
+      <label><input type="radio" name="mode" value="lengkap"><span><b>Lengkap</b>Ditambah framework buatan pihak lain di dalamnya. Bisa berjam-jam.</span></label>
+    </fieldset>
+    <p class="pesan" id="pesan" role="alert" hidden></p>
+  </section>
+
+  <section class="kerja" id="kerja" hidden>
+    <h1 id="kerja-nama"></h1>
+    <p class="kerja-tahap" id="kerja-tahap" aria-live="polite"></p>
+    <div class="balok" id="balok" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+    <p class="kerja-rinci"><span id="kerja-rinci"></span><span id="kerja-waktu"></span></p>
+    <button class="biasa" id="batal" type="button">Batalkan</button>
+    <ol class="tahap" id="tahap"></ol>
+  </section>
+
+  <section class="hasil" id="hasil" hidden>
+    <header class="kepala">
+      <div class="kepala-nama">
+        <h1 id="nama"></h1>
+        <p id="jenis"></p>
+      </div>
+      <div class="kepala-aksi">
+        <button class="biasa" id="finder" type="button">Buka di Finder</button>
+        <div class="menu-wadah">
+          <button class="utama" id="serah" type="button" aria-expanded="false" aria-controls="menu-serah">Serahkan ke AI</button>
+          <div class="menu" id="menu-serah" hidden>
+            <button type="button" data-cara="perintah"><b>Salin perintah</b><span>Untuk AI yang bisa membuka folder di Mac ini, misalnya Claude Code. Paling lengkap.</span></button>
+            <button type="button" data-cara="isi"><b>Salin isi ringkas</b><span id="ukuran-isi"></span></button>
+            <button type="button" data-cara="zip"><b>Buat ZIP</b><span>Untuk diunggah ke obrolan AI.</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="tab" role="tablist" id="tab">
+      <button role="tab" type="button" data-tab="ringkasan">Ringkasan</button>
+      <button role="tab" type="button" data-tab="tampilan">Tampilan</button>
+      <button role="tab" type="button" data-tab="alur">Alur</button>
+      <button role="tab" type="button" data-tab="kode">Kode</button>
+      <button role="tab" type="button" data-tab="celah">Belum terbaca</button>
+    </div>
+    <div class="isi" id="isi">
+      <div class="lembar" id="lembar"></div>
+      <div class="daftar" id="daftar">
+        <input type="search" id="cari" autocomplete="off" spellcheck="false">
+        <div class="daftar-isi" id="daftar-isi"></div>
+      </div>
+      <div class="tengah" id="tengah"></div>
+      <div class="kode" id="kode" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<div class="kabar" id="kabar" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
